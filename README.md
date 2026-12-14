@@ -1,4 +1,4 @@
-# RachaConta Pro (Flutter)
+# RachaConta (Flutter)
 
 Aplicativo mobile moderno em Flutter (Material Design 3) para organização e divisão justa de contas de restaurante.
 

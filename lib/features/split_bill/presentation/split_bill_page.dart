@@ -323,7 +323,7 @@ class _SplitBillHomePageState extends State<SplitBillHomePage> {
 
   void _copySummaryToClipboard() {
     final buffer = StringBuffer();
-    buffer.writeln('🧾 *RESUMO DA CONTA - RACHACONTA PRO*');
+    buffer.writeln('🧾 *RESUMO DA CONTA - RACHACONTA*');
     buffer.writeln('------------------------------------');
 
     for (final b in _breakdowns) {
@@ -387,7 +387,7 @@ class _SplitBillHomePageState extends State<SplitBillHomePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'RachaConta Pro',
+                  'RachaConta',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
                 ),
                 Text(
