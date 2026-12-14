@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/formatters/currency_formatter.dart';
-import '../data/sample_bill.dart';
 import '../domain/bill_calculator.dart';
 import '../domain/models/bill_item.dart';
 import '../domain/models/person.dart';
@@ -16,25 +15,25 @@ class SplitBillHomePage extends StatefulWidget {
 }
 
 class _SplitBillHomePageState extends State<SplitBillHomePage> {
+  static const _avatarColors = [
+    Color(0xFF0D9488),
+    Color(0xFF2563EB),
+    Color(0xFF7C3AED),
+    Color(0xFFDB2777),
+    Color(0xFFEA580C),
+    Color(0xFF16A34A),
+    Color(0xFF0284C7),
+    Color(0xFF9333EA),
+    Color(0xFFE11D48),
+    Color(0xFFD97706),
+  ];
+
   int _selectedIndex = 0;
   bool _includeServiceFee = true;
   double _serviceFeePercent = 10.0;
 
-  late List<Person> _people;
-  late List<BillItem> _items;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadDefaultScenario();
-  }
-
-  /// Carrega o exemplo prático: 10 pessoas na mesa, pizza para 5 e suco para 2
-  void _loadDefaultScenario() {
-    final sample = SampleBill.create();
-    _people = sample.people;
-    _items = sample.items;
-  }
+  final List<Person> _people = [];
+  final List<BillItem> _items = [];
 
   String _formatBRL(double value) => formatBrl(value);
 
@@ -309,8 +308,7 @@ class _SplitBillHomePageState extends State<SplitBillHomePage> {
                   Person(
                     id: DateTime.now().millisecondsSinceEpoch.toString(),
                     name: name,
-                    color: SampleBill.avatarColors[
-                        _people.length % SampleBill.avatarColors.length],
+                    color: _avatarColors[_people.length % _avatarColors.length],
                   ),
                 );
               });
@@ -400,21 +398,6 @@ class _SplitBillHomePageState extends State<SplitBillHomePage> {
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Restaurar exemplo (10 pessoas)',
-            onPressed: () {
-              setState(_loadDefaultScenario);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Exemplo de 10 pessoas restaurado!'),
-                  behavior: SnackBarBehavior.floating,
-                ),
-              );
-            },
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
       ),
       body: Column(
         children: [

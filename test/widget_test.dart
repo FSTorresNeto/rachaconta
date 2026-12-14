@@ -23,22 +23,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Brownie'), findsOneWidget);
-    expect(find.text('Dividido para 10 de 10 pessoas • R\$ 3,00 / pessoa'),
-        findsOneWidget);
+    expect(
+      find.text('⚠️ Ninguém selecionado para pagar este item!'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('service fee is split evenly across all attendees', (
-    tester,
-  ) async {
+  testWidgets('starts with an empty bill', (tester) async {
     await tester.pumpWidget(const RachaContaApp());
 
-    await tester.tap(find.text('Resumo'));
-    await tester.pumpAndSettle();
-
-    expect(
-      find.textContaining('Consumo: R\$ 22,50 + 10%: R\$ 1,80'),
-      findsAtLeastNWidgets(1),
-    );
+    expect(find.text('Itens (0)'), findsOneWidget);
+    expect(find.text('Mesa (0)'), findsOneWidget);
+    expect(find.text('R\$ 0,00'), findsWidgets);
   });
 
   testWidgets('an item without a price is not saved', (tester) async {

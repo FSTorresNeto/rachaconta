@@ -4,7 +4,7 @@ Aplicativo mobile moderno em Flutter (Material Design 3) para organização e di
 
 ## Funcionalidades
 
-- **Divisão Fracionada por Item**: Marque exatamente quais pessoas consumiram cada item (ex: Pizza dividida para 5 de 10 pessoas, Suco dividido para 2 pessoas).
+- **Divisão Fracionada por Item**: Marque exatamente quais pessoas consumiram cada item.
 - **Taxa de Serviço Compartilhada**: Calcula os 10% (ou percentual customizável de 0% a 20%) sobre a conta e divide o valor igualmente entre todas as pessoas, inclusive quem não consumiu itens.
 - **Resumo Individual Detalhado**: Mostra a fração consumida por cada pessoa (`1/5`, `1/2`, `1/10`) e o valor da taxa.
 - **Exportação para WhatsApp**: Copia o fechamento formatado para a área de transferência com um toque.
@@ -34,7 +34,6 @@ lib/
 ├── app/                         # MaterialApp e tema
 ├── core/formatters/             # Formatação reutilizável
 ├── features/split_bill/
-│   ├── data/                    # Cenário de demonstração
 │   ├── domain/                  # Modelos e cálculos puros
 │   └── presentation/            # Tela e interação com o usuário
 └── main.dart                    # Ponto de entrada
